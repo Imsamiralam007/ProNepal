@@ -1,0 +1,25 @@
+[
+    {
+  "title": "Python Loops - Practice 1",
+  "description": "Practice basic loops in Python.",
+  "instructions": "Write a Python program that prints all even numbers between 1 and N.",
+  "assignment_type": "PRACTICE",
+  "difficulty_level": "EASY",
+
+  "classroom_id": "classroom-uuid-here",
+  "subject_id": "subject-uuid-here",
+  "topic": "For Loops",
+
+  "programming_language": "PYTHON",
+  "starter_code": "n = int(input())",
+
+  "start_date": "2026-11-25T09:00:00",
+  "due_date": "2026-11-30T23:59:00",
+
+  "total_marks": 10,
+  "allow_late_submission": false,
+  "max_attempts": 5,
+  "show_results_immediately": true,
+  "show_test_case_details": false
+    }
+]

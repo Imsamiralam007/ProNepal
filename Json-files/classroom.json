@@ -1,0 +1,16 @@
+[
+    {
+  "classroom_name": "Computer Engineering - 10A",
+  "grade": 10,
+  "section": "A",
+  "academic_year": "2083",
+  "classroom_code": "CE-10-A",
+  "program": "Technical Computer Engineering",
+  "description": "Grade 10 technical computer engineering classroom",
+  "class_teacher_id": "teacher-uuid-here",
+  "subject_ids": [
+    "subject-uuid-1",
+    "subject-uuid-2"
+  ]
+}
+]
