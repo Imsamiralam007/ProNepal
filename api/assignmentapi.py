@@ -34,6 +34,25 @@ class Assignment(BaseModel):
     max_attempts: int
     show_results_immediately: Optional[bool] = True
     show_test_case_details: Optional[bool] = False
+
+class AssignmentUpdate(BaseModel):
+    title: Optional[str]=None
+    description: Optional[str]=None
+    instructions: Optional[str]=None
+    assignment_type: Optional[str]=None
+    difficulty_level: Optional[str]=None
+    classroom_id: Optional[str]=None
+    subject_id: Optional[str]=None
+    topic: Optional[str]=None
+    programming_language: Optional[str]=None
+    starter_code: Optional[str]=None
+    start_date: Optional[str]=None
+    due_date: Optional[str]=None
+    total_marks: Optional[int]=None
+    allow_late_submission: Optional[bool] = False
+    max_attempts: Optional[int]=None
+    show_results_immediately: Optional[bool] = True
+    show_test_case_details: Optional[bool] = False
     
 
 
@@ -118,7 +137,7 @@ def get_assignment(assignment_id: int):
 
         return {"assignment": assignment}
 @router.put("/update-assignment/{assignment_id}")
-def update_assignment(assignment_id: int, assignment: Assignment):
+def update_assignment(assignment_id: int, assignment: AssignmentUpdate):
         data = read_data()
         index = next((i for i, item in enumerate(data) if item.get("id") == assignment_id), None)
 

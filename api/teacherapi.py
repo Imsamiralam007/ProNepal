@@ -22,6 +22,23 @@ class Teacher(BaseModel):
     classroom_ids: list[str]
     subjects_ids: list[str]
     password: str
+    
+class TeachearUpdate(BaseModel):
+    full_name: Optional[str]=None
+    email: Optional[EmailStr]=None
+    phone: Optional[str]=None
+    date_of_birth: Optional[str]=None
+    gender: Optional[str]=None
+    address: Optional[str]=None
+    employee_id: Optional[str]=None
+    designation: Optional[str]=None
+    qualification: Optional[str]=None
+    specialization: Optional[str]=None
+    experience_year: Optional[str]=None
+    joining_date: Optional[str]=None
+    classroom_ids: Optional[list[str]]=None
+    subjects_ids: Optional[list[str]]=None
+    password: Optional[str]=None
 
 data_file=Path(__file__).resolve().parent.parent /"json-files"/ "teacher.json"
 def read_data():
@@ -97,7 +114,7 @@ def get_teacher(teacher_id: int):
 
         return {"teacher": teacher}
 @router.put("/update-teacher/{teacher_id}")
-def update_teacher(teacher_id: int, teacher: Teacher):
+def update_teacher(teacher_id: int, teacher: TeachearUpdate):
         data = read_data()
         index = next((i for i, item in enumerate(data) if item.get("id") == teacher_id), None)
 

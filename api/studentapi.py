@@ -12,6 +12,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, EmailStr
 import json
 from pathlib import Path
+from typing import Optional
 
 router = APIRouter(prefix="/api/students", tags=["students"])
 
@@ -30,6 +31,23 @@ class Student(BaseModel):
     roll_number: str
     academic_year: str
     password: str
+    is_active:bool=True
+
+class studentUpdate(BaseModel):
+    full_name: Optional[str]=None
+    date_of_birth: Optional[str]=None
+    gender: Optional[str]=None
+    email: Optional[EmailStr]=None
+    phone: Optional[str]=None
+    address: Optional[str]=None
+    guardian_name: Optional[str]=None
+    guardian_phone: Optional[str]=None
+    classroom_id: Optional[str]=None
+    grade: Optional[int]=None
+    roll_number: Optional[str]=None
+    academic_year: Optional[str]=None
+    password: Optional[str]=None
+    is_active=Optional[bool]=True
 
 
 data_file = Path(__file__).resolve().parent.parent / "Json-files" / "student.json"
@@ -97,7 +115,7 @@ def get_student(student_id: int):
 
 
 @router.put("/update-student/{student_id}")
-def update_student(student_id: int, student: Student):
+def update_student(student_id: int, student: studentUpdate):
     data = read_data()
     index = next(
         (index for index, item in enumerate(data) if item.get("id") == student_id),

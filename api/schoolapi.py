@@ -32,7 +32,21 @@ class School(BaseModel):
     website: Optional[HttpUrl] = None
     establish_year: Optional[int] = None
     is_active: Optional[bool] = True
-
+    
+class SchoolUpdate(BaseModel):
+    name: Optional[str] = None
+    code: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = None
+    address: Optional[str] = None
+    city: Optional[str] = None
+    district: Optional[str] = None
+    province: Optional[str] = None
+    country: Optional[str] = "Nepal"
+    postal_code: Optional[str] = None
+    website: Optional[HttpUrl] = None
+    establish_year: Optional[int] = None
+    is_active: Optional[bool] = True
 
 data_file = Path(__file__).resolve().parent.parent / "Json-files" / "school.json"
 
@@ -115,7 +129,7 @@ def get_school(school_id: int):
 
         return {"school": school}
 @router.put("/update-school/{school_id}")
-def update_school(school_id: int, school: School):
+def update_school(school_id: int, school: SchoolUpdate):
         data = read_data()
         index = next((i for i, item in enumerate(data) if item.get("id") == school_id), None)
 

@@ -29,6 +29,17 @@ class Classroom(BaseModel):
     class_teacher_id: str
     subject_ids: list[str]
 
+class ClassroomUpdate(BaseModel):
+    classroom_name: Optional[str]=None
+    grade: Optional[int]=None
+    section: Optional[str]=None
+    academic_year: Optional[str]=None
+    classroom_code: Optional[str]=None
+    program: Optional[str]=None
+    description: Optional[str]=None
+    class_teacher_id: Optional[str]=None
+    subject_ids: Optional[list[str]]=None
+
 data_file = Path(__file__).resolve().parent.parent / "Json-files" / "classroom.json"
 
 
@@ -110,7 +121,7 @@ def get_classroom(classroom_id: int):
 
         return {"classroom": classroom}
 @router.put("/update-classroom/{classroom_id}")
-def update_classroom(classroom_id: int, classroom: Classroom):
+def update_classroom(classroom_id: int, classroom: ClassroomUpdate):
         data = read_data()
         index = next((i for i, item in enumerate(data) if item.get("id") == classroom_id), None)
 
